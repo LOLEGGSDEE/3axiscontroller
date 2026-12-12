@@ -168,26 +168,17 @@ const CATALOG = [
   ]},
   { id: "pad", t: "Rear Button Quantity", req: true, opts: [
     { id: "n0", n: "None", p: 0 },
-    { id: "n2", n: "Two", p: 30 },
-    { id: "n4", n: "Four", p: 40 },
-    { id: "n6", n: "Six", p: 50 }
-  ]},
-  { id: "padpos", t: "Rear Button Position", multi: true, show: s => rearButtonQty(s) > 0, opts: [
-    { id: "p34", n: "Position (3+4)", p: 0 },
-    { id: "p56", n: "Position (5+6)", p: 0 },
-    { id: "p78", n: "Position (7+8)", p: 0 }
+    { id: "n2", n: "Two", p: 30 }
   ]},
   { id: "pad_switch", t: "Rear Button Switch", req: s => rearButtonQty(s) > 0, show: s => rearButtonQty(s) > 0, opts: [
     { id: "stock", n: "Stock", p: 0 },
-    { id: "default", n: "Default-Size Microswitch Upgrade", p: s => rearButtonQty(s) / 2 * 10 }
+    { id: "default", n: "Default-Size Microswitch Upgrade", p: 15 }
   ]},
-  ...[["p34", "3+4"], ["p56", "5+6"], ["p78", "7+8"]].map(([pid, lab]) =>
-    ({ id: "padcap_" + pid, t: "Rear Button Cap (Position " + lab + ")", req: s => (s.padpos || []).includes(pid), show: s => (s.padpos || []).includes(pid), opts: [
-      { id: "dotted", n: "Anti-Slip Dotted Button (8mm)", p: 0 },
-      { id: "dsepaddle", n: "DSE-Style Paddle", p: 0 },
-      { id: "blade", n: "Blade Paddle", p: 0 }
-    ]})
-  )
+  { id: "padcap", t: "Rear Button Cap", req: s => rearButtonQty(s) > 0, show: s => rearButtonQty(s) > 0, opts: [
+    { id: "dotted", n: "Anti-Slip Dotted Button", p: 0 },
+    { id: "dsepaddle", n: "DSE-Style Paddle", p: 0 },
+    { id: "blade", n: "Blade Paddle", p: 0 }
+  ]}
 ];
 
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -243,9 +234,6 @@ function computeBuild(rawSel) {
       const unique = new Set(chosen);
       if (unique.size !== chosen.length) {
         return { error: `Duplicate selection for ${group.t}.` };
-      }
-      if (group.id === "padpos" && chosen.length !== rearQty / 2) {
-        return { error: "Invalid rear button positions selected." };
       }
       for (const id of chosen) {
         const option = visibleOptions.find(item => item.id === id);
