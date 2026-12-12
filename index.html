@@ -365,44 +365,24 @@ const STEPS = [
    {id:"stock",n:"Stock",p:0},
    {id:"lj",n:"Lead Joy Magic Cap 2.0",p:20,img:"leadjoy_magic_cap.jpg"},
    {id:"zd",n:"ZD stick Cap",p:20,img:"zd_stick_cap.jpg"}]}]},
- {t:"Rear button",s:"Choose how many rear buttons you want, their positions, one switch type for all rear buttons, and a cap for each position.",g:[
+ {t:"Rear button",s:"Choose whether to add two rear buttons, then pick a switch type and cap style.",g:[
   {id:"pad",t:"Rear Button Quantity",req:true,
-   note:"Choose 2, 4, or 6 rear buttons (or None).",
-   opts:[{id:"n0",n:"None",p:0},{id:"n2",n:"Two",p:30},{id:"n4",n:"Four",p:40},{id:"n6",n:"Six",p:50}]},
-  {id:"padpos",t:"Rear Button Position",multi:true,show:c=>!!c.sel.pad&&c.sel.pad!=="n0",
-   max:c=>rearQty(c)/2,
-   note:c=>`Each position is a pair of buttons. Choose ${rearQty(c)/2} position${rearQty(c)/2>1?"s":""} using the numbers in the photo. Then choose one switch type for all rear buttons and a cap for each position.`,
-   img:"./paddle_positions.jpg",
-   opts:[{id:"p34",n:"Position (3+4)",p:0,d:"Inner pair: left inner + right inner."},
-         {id:"p56",n:"Position (5+6)",p:0,d:"Outer pair: left outer + right outer."},
-         {id:"p78",n:"Position (7+8)",p:0,d:"Grip pair: left grip + right grip."}]},
+   note:"Choose two rear buttons or none.",
+   opts:[{id:"n0",n:"None",p:0},{id:"n2",n:"Two",p:30}]},
   {id:"pad_switch",t:"Rear Button Switch",req:c=>rearQty(c)>0,show:c=>rearQty(c)>0,default:"stock",compact:true,
-   note:"Choose one switch type for all selected rear buttons. Stock uses the B3F4055 (2.55N) switch.",
+   note:"Choose one switch type for both rear buttons. Stock uses the B3F4055 (2.55N) switch.",
    opts:[
-    {id:"stock",n:"Stock",p:0,img:"./B3F_4055_web(640x640).jpg",d:"Uses the B3F4055 (2.55N) switch for all selected rear buttons."},
-    {id:"default",n:"Default-Size Microswitch Upgrade",p:c=>rearQty(c)/2*10,img:"./default_size_switch.jpg",d:c=>`Upgrades all ${rearQty(c)} rear buttons. Total upgrade: ${fmt(rearQty(c)/2*10)}.`}
+    {id:"stock",n:"Stock",p:0,img:"./B3F_4055_web(640x640).jpg",d:"Uses the B3F4055 (2.55N) switch for both rear buttons."},
+    {id:"default",n:"Default-Size Microswitch Upgrade",p:15,img:"./default_size_switch.jpg",d:"Upgrades both rear buttons for CA$15 total."}
    ]},
-  {id:"padcap",t:"Rear Button Cap",req:c=>rearQty(c)>0,show:c=>rearQty(c)>0,default:"dotted",
+  {id:"padcap",t:"Rear Button Cap",req:c=>rearQty(c)>0,show:c=>rearQty(c)>0,default:"dotted",compact:true,
+   note:"Choose one cap style for both rear buttons.",
    opts:[
     {id:"dotted",n:"Anti-Slip Dotted Button",p:0,img:"./bbc_rearbutton.png",d:"Textured anti-slip tactile rear button cap."},
     {id:"dsepaddle",n:"DSE-Style Paddle",p:0,img:"./dse_rearbutton.png",d:"Ergonomic DSE-style rear paddle."},
     {id:"blade",n:"Blade Paddle",p:0,img:"./blade_rearbutton.png",d:"Slim blade-style rear paddle."}
    ]}]}
 ];
-
-// The rear-button switch choice is global; only caps are selected per position pair.
-(function(){
-  const PAIRS=[["p34","3+4"],["p56","5+6"],["p78","7+8"]];
-  const st=STEPS[STEPS.length-1];
-  const tplCap=st.g.find(g=>g.id==="padcap");
-  const out=st.g.filter(g=>g.id!=="padcap");
-  const pp=out.find(g=>g.id==="padpos"); if(pp) pp.compact=true;
-  PAIRS.forEach(([pid,lab])=>{
-    const show=c=>(c.sel.padpos||[]).includes(pid);
-    out.push({...tplCap,id:"padcap_"+pid,t:"Rear Button Cap (Position "+lab+")",req:show,show,compact:true});
-  });
-  st.g=out;
-})();
 
 const sel = {};
 let cur = 0;
@@ -493,7 +473,7 @@ const priceOf = o => {
   const value=typeof o.p==="function"?o.p(ctx()):o.p;
   return Number(value||0);
 };
-function stepDone(i){ return STEPS[i].g.filter(visible).every(g=>(!isReq(g)||sel[g.id])&&(g.id!=="padpos"||picked(g).length===rearQty(ctx())/2)); }
+function stepDone(i){ return STEPS[i].g.filter(visible).every(g=>!isReq(g)||sel[g.id]); }
 
 function renderSaleSpec(item){
   if(item==="HyperStrike Mainboard"){
@@ -573,7 +553,7 @@ function renderStage(){
     const gNote = typeof g.note==="function" ? g.note(ctx()) : g.note;
     if(gNote) h += `<p class="note">${gNote}</p>`;
     if(g.img) h += `<img class="gimg" src="${g.img}" alt="${g.t}">`;
-    h += `<div class="grid${g.compact?" row":""}${g.id.startsWith("padcap_")?" cap-grid":""}">`;
+    h += `<div class="grid${g.compact?" row":""}${g.id==="padcap"?" cap-grid":""}">`;
     visOpts(g).forEach(o=>{
       const on = picked(g).includes(o.id);
       const optionPrice=priceOf(o);
@@ -591,7 +571,7 @@ function renderStage(){
       const disabled = outOfStock || stockPending;
       const stockMessage = inventoryState==="loading" ? "Checking stock…" : "Stock status unavailable";
       h += `<div><button class="opt" aria-pressed="${on}" ${disabled?"disabled aria-disabled=\"true\"":""} data-g="${g.id}" data-o="${o.id}">
-        ${o.img?`<img src="${o.img}" alt="${o.n}">`:""}<span class="n"><span>${o.n}</span>${g.id==="padpos"?"":`<span class="p ${outOfStock?"stock-status":""}">${outOfStock?"Out of stock":(optionPrice?"+"+fmt(optionPrice):"Free")}</span>`}</span>
+        ${o.img?`<img src="${o.img}" alt="${o.n}">`:""}<span class="n"><span>${o.n}</span><span class="p ${outOfStock?"stock-status":""}">${outOfStock?"Out of stock":(optionPrice?"+"+fmt(optionPrice):"Free")}</span></span>
         ${descOf(o)?`<span class="d">${descOf(o)}</span>`:""}
         ${stockPending?`<span class="stock-left ${inventoryState==="loading"?"stock-pending":""}" role="status">${stockMessage}</span>`:hasStockLeft?`<span class="stock-left">${trackedSku?inventoryStatusText(trackedSku):`${o.stock} left`}</span>`:""}</button>`;
       h += `</div>`;
