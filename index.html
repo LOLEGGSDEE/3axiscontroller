@@ -353,12 +353,12 @@ const STEPS = [
  {t:"Analog sticks",s:"Choose the left and right stick separately, each with its own tension, plus caps.",g:[
   {id:"stick_l",t:"Left stick",req:true,opts:[
    {id:"alps",n:"Stock ALPS Stick",p:0},
-   {id:"js13",n:"TMR Stick",p:10,d:"Uses the JS13PRO+ stick. Its TMR contactless magnetic sensing tracks stick movement without rubbing sensor contacts, providing smooth, precise input. Damping is slightly firmer, close to stock ALPS, with slight resistance variation around the center."}]},
+   {id:"js13",n:"TMR Stick",p:10,d:"Uses the JS13PRO+ stick with TMR contactless magnetic sensing to track movement without rubbing sensor contacts for smooth, precise input. Designed to help minimize stick drift and sensor wear for long-lasting performance. Damping is slightly firmer, close to stock ALPS, with slight resistance variation around the center."}]},
   {id:"tension_l",t:"Left stick tension",show:c=>!!c.sel.stick_l,compact:true,opts:
    [{id:"d0",n:"Stock",p:0}].concat([20,30,40].map(v=>({id:"d"+v,n:"-"+v+"%",p:10})))},
   {id:"stick_r",t:"Right stick",req:true,opts:[
    {id:"alps",n:"Stock ALPS Stick",p:0},
-   {id:"js13",n:"TMR Stick",p:10,d:"Uses the JS13PRO+ stick. Its TMR contactless magnetic sensing tracks stick movement without rubbing sensor contacts, providing smooth, precise input. Damping is slightly firmer, close to stock ALPS, with slight resistance variation around the center."}]},
+   {id:"js13",n:"TMR Stick",p:10,d:"Uses the JS13PRO+ stick with TMR contactless magnetic sensing to track movement without rubbing sensor contacts for smooth, precise input. Designed to help minimize stick drift and sensor wear for long-lasting performance. Damping is slightly firmer, close to stock ALPS, with slight resistance variation around the center."}]},
   {id:"tension_r",t:"Right stick tension",show:c=>!!c.sel.stick_r,compact:true,opts:
    [{id:"d0",n:"Stock",p:0}].concat([20,30,40].map(v=>({id:"d"+v,n:"-"+v+"%",p:10})))},
   {id:"caps",t:"Stick caps",req:true,opts:[
@@ -500,7 +500,7 @@ function renderSaleSpec(item){
     return `<li class="featured-spec mainboard-spec"><strong>HyperStrike Mainboard</strong><div class="mainboard-metrics"><span><b>8K Polling Rate</b></span><span>Stick latency: <b>0.090 ms</b></span><span>Stick jitter: <b>0.036 ms</b></span><span>Button latency: <b>0.154 ms</b></span><span>Button jitter: <b>0.038 ms</b></span></div></li>`;
   }
   if(item==="TMR Stick"){
-    return `<li class="featured-spec tmr-spec"><strong>TMR Stick</strong><span class="feature-description">Contactless magnetic sensing tracks stick movement without a rubbing sensor contact, for smooth, precise input.</span></li>`;
+    return `<li class="featured-spec tmr-spec"><strong>TMR Stick</strong><span class="feature-description">Contactless TMR magnetic sensing tracks movement without rubbing sensor contacts for smooth, precise input. Designed to help minimize stick drift and sensor wear for long-lasting performance.</span></li>`;
   }
   if(item.startsWith("Full-Size Microswitches on")){ 
     const scope=item.slice("Full-Size Microswitches ".length).replace(/^on /,"On ");
@@ -651,7 +651,7 @@ function renderSummary(){
       `<li><span>${variant.shell}</span><span>${fmt(CLEARANCE_PRICE)}</span></li>`,
       ...variant.specs.map(spec=>{
         if(spec==="HyperStrike Mainboard") return `<li class="sale-summary-spec"><span><strong>${spec}</strong><small>8K Polling Rate · Stick latency 0.090 ms · Stick jitter 0.036 ms · Button latency 0.154 ms · Button jitter 0.038 ms</small></span><span>Included</span></li>`;
-        if(spec==="TMR Stick") return `<li class="sale-summary-spec sale-summary-tmr"><span><strong>${spec}</strong><small>Contactless magnetic sensing tracks stick movement without a rubbing sensor contact, for smooth, precise input.</small></span><span>Included</span></li>`;
+        if(spec==="TMR Stick") return `<li class="sale-summary-spec sale-summary-tmr"><span><strong>${spec}</strong><small>Contactless TMR magnetic sensing tracks movement without rubbing sensor contacts for smooth, precise input. Designed to help minimize stick drift and sensor wear for long-lasting performance.</small></span><span>Included</span></li>`;
         if(spec==="2 Blade Paddle Rear Buttons") return `<li class="sale-summary-spec sale-summary-paddle"><span><strong>${spec}</strong><small>Firmware maps the paddles to any controller button.</small></span><span>Included</span></li>`;
         return `<li><span>${spec}</span><span>Included</span></li>`;
       })
