@@ -65,6 +65,8 @@ body.custom-mode .hero-mark svg{color:#5eead4}
 .clearance-card li.paddle-spec>strong{color:#e4dcff;font-size:14px;font-weight:950;line-height:1.25}
 .clearance-card li.paddle-spec .feature-description{color:#e0e4f1;font-size:12px;font-weight:650;line-height:1.4}
 .clearance-card li.switch-spec>strong{color:#f1f4ff;font-size:14px;font-weight:950;line-height:1.25;letter-spacing:.01em}
+.clearance-card li.tmr-spec>strong{color:#8ce8dc;font-size:14px;font-weight:950;line-height:1.25;letter-spacing:.01em}
+.clearance-card li.tmr-spec .feature-description{color:#d5f0ed;font-size:12px;font-weight:650;line-height:1.4}
 .featured-spec .feature-scope{grid-column:1/-1;color:#aab7cf;font-size:11px;line-height:1.4}
 @media(max-width:430px){.clearance-card li.featured-spec{grid-template-columns:1fr}.featured-spec .feature-description,.featured-spec .feature-scope{grid-column:1}}
 .clearance-footer{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
@@ -140,6 +142,7 @@ button{font:inherit;cursor:pointer}
 .sum li.sale-summary-spec strong{font-size:12px;font-weight:900;color:#f1f4ff}
 .sum li.sale-summary-spec small{display:block;margin-top:2px;color:#aeb8ce;font-size:10px;line-height:1.35}
 .sum li.sale-summary-paddle strong{color:#e4dcff;font-size:13px}
+.sum li.sale-summary-tmr strong{color:#a9f5e9;font-size:13px}
 .sum li button{background:none;border:0;color:#8b95aa;padding:0 4px}
 .empty{color:#8b95aa;font-size:14px;padding:6px 0}
 .ship-note{font-size:12px;color:#aeb8ca;margin:-4px 0 10px;line-height:1.4}
@@ -350,14 +353,12 @@ const STEPS = [
  {t:"Analog sticks",s:"Choose the left and right stick separately, each with its own tension, plus caps.",g:[
   {id:"stick_l",t:"Left stick",req:true,opts:[
    {id:"alps",n:"Stock ALPS Stick",p:0},
-   {id:"ds13",n:"DS13MAX Stick",p:10,d:"Slightly lighter damping, about 20% below stock ALPS, with even resistance around the center."},
-   {id:"js13",n:"JS13PRO+ Stick",p:10,d:"Slightly firmer damping, close to stock ALPS, with slight variation in resistance around the center."}]},
+   {id:"js13",n:"TMR Stick",p:10,d:"Uses the JS13PRO+ stick. Its TMR contactless magnetic sensing tracks stick movement without rubbing sensor contacts, providing smooth, precise input. Damping is slightly firmer, close to stock ALPS, with slight resistance variation around the center."}]},
   {id:"tension_l",t:"Left stick tension",show:c=>!!c.sel.stick_l,compact:true,opts:
    [{id:"d0",n:"Stock",p:0}].concat([20,30,40].map(v=>({id:"d"+v,n:"-"+v+"%",p:10})))},
   {id:"stick_r",t:"Right stick",req:true,opts:[
    {id:"alps",n:"Stock ALPS Stick",p:0},
-   {id:"ds13",n:"DS13MAX Stick",p:10,d:"Slightly lighter damping, about 20% below stock ALPS, with even resistance around the center."},
-   {id:"js13",n:"JS13PRO+ Stick",p:10,d:"Slightly firmer damping, close to stock ALPS, with slight variation in resistance around the center."}]},
+   {id:"js13",n:"TMR Stick",p:10,d:"Uses the JS13PRO+ stick. Its TMR contactless magnetic sensing tracks stick movement without rubbing sensor contacts, providing smooth, precise input. Damping is slightly firmer, close to stock ALPS, with slight resistance variation around the center."}]},
   {id:"tension_r",t:"Right stick tension",show:c=>!!c.sel.stick_r,compact:true,opts:
    [{id:"d0",n:"Stock",p:0}].concat([20,30,40].map(v=>({id:"d"+v,n:"-"+v+"%",p:10})))},
   {id:"caps",t:"Stick caps",req:true,opts:[
@@ -419,6 +420,7 @@ const CLEARANCE_PRICE = 360;
 const SALE_VARIANTS = [
   { id:"wattson", sku:"hs1_wattson", shell:"BO5 Wattson Theme Shell", theme:"wattson", image:"./wattson.png", imageAlt:"White Wattson-themed DualShock 4 controller with gold accent and character artwork", specs:[
     "HyperStrike Mainboard",
+    "TMR Stick",
     "Full-Size Microswitches on Face Buttons, D-Pad, Bumpers and Triggers",
     "Default-Size Switches on Share&Option and Touchpad Click",
     "Tactile Switch for the PS Button",
@@ -427,6 +429,7 @@ const SALE_VARIANTS = [
   ]},
   { id:"wraith", sku:"hs1_wraith", shell:"BO5 Wraith Theme Shell", theme:"wraith", image:"./wraith.jpg", imageAlt:"White Wraith-themed DualShock 4 controller with black and violet accents", specs:[
     "HyperStrike Mainboard",
+    "TMR Stick",
     "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option, Touchpad and Rear Buttons",
     "Tactile Switch for the PS Button",
     "HML FPC",
@@ -495,6 +498,9 @@ function stepDone(i){ return STEPS[i].g.filter(visible).every(g=>(!isReq(g)||sel
 function renderSaleSpec(item){
   if(item==="HyperStrike Mainboard"){
     return `<li class="featured-spec mainboard-spec"><strong>HyperStrike Mainboard</strong><div class="mainboard-metrics"><span><b>8K Polling Rate</b></span><span>Stick latency: <b>0.090 ms</b></span><span>Stick jitter: <b>0.036 ms</b></span><span>Button latency: <b>0.154 ms</b></span><span>Button jitter: <b>0.038 ms</b></span></div></li>`;
+  }
+  if(item==="TMR Stick"){
+    return `<li class="featured-spec tmr-spec"><strong>TMR Stick</strong><span class="feature-description">Contactless magnetic sensing tracks stick movement without a rubbing sensor contact, for smooth, precise input.</span></li>`;
   }
   if(item.startsWith("Full-Size Microswitches on")){ 
     const scope=item.slice("Full-Size Microswitches ".length).replace(/^on /,"On ");
@@ -645,6 +651,7 @@ function renderSummary(){
       `<li><span>${variant.shell}</span><span>${fmt(CLEARANCE_PRICE)}</span></li>`,
       ...variant.specs.map(spec=>{
         if(spec==="HyperStrike Mainboard") return `<li class="sale-summary-spec"><span><strong>${spec}</strong><small>8K Polling Rate · Stick latency 0.090 ms · Stick jitter 0.036 ms · Button latency 0.154 ms · Button jitter 0.038 ms</small></span><span>Included</span></li>`;
+        if(spec==="TMR Stick") return `<li class="sale-summary-spec sale-summary-tmr"><span><strong>${spec}</strong><small>Contactless magnetic sensing tracks stick movement without a rubbing sensor contact, for smooth, precise input.</small></span><span>Included</span></li>`;
         if(spec==="2 Blade Paddle Rear Buttons") return `<li class="sale-summary-spec sale-summary-paddle"><span><strong>${spec}</strong><small>Firmware maps the paddles to any controller button.</small></span><span>Included</span></li>`;
         return `<li><span>${spec}</span><span>Included</span></li>`;
       })
