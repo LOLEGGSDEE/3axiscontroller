@@ -35,6 +35,7 @@ const SALE_PRODUCTS = Object.freeze({
     name: "HyperStrike HS1 Clearance - BO5 Wattson Theme Shell",
     specs: [
       "HyperStrike Mainboard",
+      "TMR Stick",
       "Full-Size Microswitches on Face Buttons, D-Pad, Bumpers and Triggers",
       "Default-Size Switches on Share&Option and Touchpad Click",
       "Tactile Switch for the PS Button",
@@ -47,6 +48,7 @@ const SALE_PRODUCTS = Object.freeze({
     name: "HyperStrike HS1 Clearance - BO5 Wraith Theme Shell",
     specs: [
       "HyperStrike Mainboard",
+      "TMR Stick",
       "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option, Touchpad and Rear Buttons",
       "Tactile Switch for the PS Button",
       "HML FPC",
@@ -141,8 +143,7 @@ const CATALOG = [
   ]},
   { id: "stick_l", t: "Left stick", req: true, opts: [
     { id: "alps", n: "Stock ALPS Stick", p: 0 },
-    { id: "ds13", n: "DS13MAX Stick", p: 10 },
-    { id: "js13", n: "JS13PRO+ Stick", p: 10 }
+    { id: "js13", n: "TMR Stick", p: 10 }
   ]},
   { id: "tension_l", t: "Left stick tension", req: false, show: s => !!s.stick_l, opts: [
     { id: "d0", n: "Stock", p: 0 },
@@ -152,8 +153,7 @@ const CATALOG = [
   ]},
   { id: "stick_r", t: "Right stick", req: true, opts: [
     { id: "alps", n: "Stock ALPS Stick", p: 0 },
-    { id: "ds13", n: "DS13MAX Stick", p: 10 },
-    { id: "js13", n: "JS13PRO+ Stick", p: 10 }
+    { id: "js13", n: "TMR Stick", p: 10 }
   ]},
   { id: "tension_r", t: "Right stick tension", req: false, show: s => !!s.stick_r, opts: [
     { id: "d0", n: "Stock", p: 0 },
