@@ -17,7 +17,8 @@ header{max-width:1200px;margin:20px auto 4px;padding:0 20px}
 .badge-dot{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 10px #5eead4}
 h1{font-size:clamp(28px,4.5vw,44px);margin:0 0 10px;font-weight:900;letter-spacing:-.025em;line-height:1.1;background:linear-gradient(95deg,#ffffff 0%,#dbe6ff 55%,#9db7ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:0;color:#b9c3d8;max-width:60ch;font-size:15px}
-.hero-mark{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#d7e2ff;font-size:12px;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(6px)}
+.hero-mark{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#d7e2ff;font-size:12px;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(6px);text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.hero-mark:hover{background:rgba(76,116,255,.16);border-color:rgba(132,162,255,.5);transform:translateY(-1px)}
 .hero-mark svg{width:22px;height:22px;color:#7aa2ff;flex-shrink:0}
 body.custom-mode .hero{background:linear-gradient(135deg,#101923 0%,#142b35 58%,#174452 100%)}
 body.custom-mode .hero::before{background:radial-gradient(circle at 88% 18%,rgba(45,212,191,.34),transparent 45%),radial-gradient(circle at 14% 92%,rgba(56,189,248,.20),transparent 42%)}
@@ -56,6 +57,14 @@ body.custom-mode .hero-mark svg{color:#5eead4}
 .clearance-card li.featured-spec{display:grid;grid-template-columns:minmax(112px,.85fr) minmax(0,1.15fr);gap:3px 8px;align-items:start}
 .featured-spec strong{color:#f4f7ff;font-weight:900;line-height:1.4}
 .featured-spec .feature-description{color:#c2cce0;font-size:11px;line-height:1.45}
+.clearance-card li.mainboard-spec{grid-template-columns:1fr;gap:7px}
+.clearance-card li.mainboard-spec>strong{color:#8fa8ff;font-size:15px;font-weight:950;letter-spacing:.01em;line-height:1.25;text-shadow:0 0 14px rgba(76,116,255,.22)}
+.mainboard-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px}
+.mainboard-metrics span{display:block;padding:4px 6px;border:1px solid rgba(133,157,226,.22);border-radius:6px;background:rgba(76,116,255,.09);color:#dbe5fa;font-size:10.5px;font-weight:650;line-height:1.35}
+.mainboard-metrics b{color:#fff;font-weight:900}
+.clearance-card li.paddle-spec>strong{color:#e4dcff;font-size:14px;font-weight:950;line-height:1.25}
+.clearance-card li.paddle-spec .feature-description{color:#e0e4f1;font-size:12px;font-weight:650;line-height:1.4}
+.clearance-card li.switch-spec>strong{color:#f1f4ff;font-size:14px;font-weight:950;line-height:1.25;letter-spacing:.01em}
 .featured-spec .feature-scope{grid-column:1/-1;color:#aab7cf;font-size:11px;line-height:1.4}
 @media(max-width:430px){.clearance-card li.featured-spec{grid-template-columns:1fr}.featured-spec .feature-description,.featured-spec .feature-scope{grid-column:1}}
 .clearance-footer{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
@@ -126,6 +135,11 @@ button{font:inherit;cursor:pointer}
 .sum ul{list-style:none;margin:0;padding:0;max-height:46vh;overflow:auto;font-size:14px}
 .sum li{display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px solid #232b3d}
 .sum li span:first-child{color:#d5dbe8}
+.sum li.sale-summary-spec{align-items:flex-start}
+.sum li.sale-summary-spec>span:first-child{display:block;flex:1}
+.sum li.sale-summary-spec strong{font-size:12px;font-weight:900;color:#f1f4ff}
+.sum li.sale-summary-spec small{display:block;margin-top:2px;color:#aeb8ce;font-size:10px;line-height:1.35}
+.sum li.sale-summary-paddle strong{color:#e4dcff;font-size:13px}
 .sum li button{background:none;border:0;color:#8b95aa;padding:0 4px}
 .empty{color:#8b95aa;font-size:14px;padding:6px 0}
 .ship-note{font-size:12px;color:#aeb8ca;margin:-4px 0 10px;line-height:1.4}
@@ -171,13 +185,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 30px}
         <h1 id="hero-title">Sales</h1>
         <p id="hero-description">Two final HyperStrike HS1 controllers—one Wattson and one Wraith—at CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.</p>
       </div>
-      <div class="hero-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <a class="hero-mark" href="./discord.html" aria-label="Visit the VectorForge Discord page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/>
           <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
         </svg>
-        <span id="hero-highlight">CA$360 Each</span>
-      </div>
+        <span>Discord</span>
+      </a>
     </div>
   </div>
 </header>
@@ -479,15 +493,18 @@ const priceOf = o => {
 function stepDone(i){ return STEPS[i].g.filter(visible).every(g=>(!isReq(g)||sel[g.id])&&(g.id!=="padpos"||picked(g).length===rearQty(ctx())/2)); }
 
 function renderSaleSpec(item){
-  if(item.startsWith("Full-Size Microswitches on")){
+  if(item==="HyperStrike Mainboard"){
+    return `<li class="featured-spec mainboard-spec"><strong>HyperStrike Mainboard</strong><div class="mainboard-metrics"><span><b>8K Polling Rate</b></span><span>Stick latency: <b>0.090 ms</b></span><span>Stick jitter: <b>0.036 ms</b></span><span>Button latency: <b>0.154 ms</b></span><span>Button jitter: <b>0.038 ms</b></span></div></li>`;
+  }
+  if(item.startsWith("Full-Size Microswitches on")){ 
     const scope=item.slice("Full-Size Microswitches ".length).replace(/^on /,"On ");
-    return `<li class="featured-spec"><strong>Full-Size Microswitches</strong><span class="feature-description">Supports full-size 3-pin mouse microswitch mods for crisp actuation and responsive feel.</span><span class="feature-scope">${scope}</span></li>`;
+    return `<li class="featured-spec switch-spec"><strong>Full-Size Microswitches</strong><span class="feature-description">Supports full-size 3-pin mouse microswitch mods for crisp actuation and responsive feel.</span><span class="feature-scope">${scope}</span></li>`;
   }
   if(item==="HML FPC"){
     return `<li class="featured-spec"><strong>HML FPC</strong><span class="feature-description">Direct-plug FPC locks securely into its connector, helping prevent loose contacts and dropouts.</span></li>`;
   }
   if(item==="2 Blade Paddle Rear Buttons"){
-    return `<li><strong>${item}</strong></li>`;
+    return `<li class="featured-spec paddle-spec"><strong>${item}</strong><span class="feature-description">Use the firmware to map the paddles to any controller button.</span></li>`;
   }
   return `<li>${item}</li>`;
 }
@@ -524,19 +541,16 @@ function updateHero(){
     badge:"VectorForge · Clearance Sale · Final Two HS1 Builds",
     title:"Sales",
     description:"Two final HyperStrike HS1 controllers—one Wattson and one Wraith—at CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.",
-    highlight:"CA$360 Each",
     pageTitle:"Sales | VectorForge"
   } : {
     badge:"VectorForge · Custom Controller Builds",
     title:"Build Your Controller",
     description:"Customize your controller with your choice of components, switches, sticks, and rear-button options. Your estimated total updates as you build; shipping is billed separately after completion.",
-    highlight:"Made to Order",
     pageTitle:"Custom Controller | VectorForge"
   };
   $("#hero-badge-text").textContent=copy.badge;
   $("#hero-title").textContent=copy.title;
   $("#hero-description").textContent=copy.description;
-  $("#hero-highlight").textContent=copy.highlight;
   document.title=copy.pageTitle;
   document.body.classList.toggle("sales-mode",mode==="sales");
   document.body.classList.toggle("custom-mode",mode==="custom");
@@ -629,7 +643,11 @@ function renderSummary(){
     }
     const items = [
       `<li><span>${variant.shell}</span><span>${fmt(CLEARANCE_PRICE)}</span></li>`,
-      ...variant.specs.map(spec=>`<li><span>${spec==="2 Blade Paddle Rear Buttons"?`<strong>${spec}</strong>`:spec}</span><span>Included</span></li>`)
+      ...variant.specs.map(spec=>{
+        if(spec==="HyperStrike Mainboard") return `<li class="sale-summary-spec"><span><strong>${spec}</strong><small>8K Polling Rate · Stick latency 0.090 ms · Stick jitter 0.036 ms · Button latency 0.154 ms · Button jitter 0.038 ms</small></span><span>Included</span></li>`;
+        if(spec==="2 Blade Paddle Rear Buttons") return `<li class="sale-summary-spec sale-summary-paddle"><span><strong>${spec}</strong><small>Firmware maps the paddles to any controller button.</small></span><span>Included</span></li>`;
+        return `<li><span>${spec}</span><span>Included</span></li>`;
+      })
     ];
     $("#count").textContent = "(Final HS1 build)";
     $("#list").innerHTML = items.join("");
