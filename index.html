@@ -181,9 +181,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 30px}
   <div class="hero">
     <div class="hero-inner">
       <div>
-        <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="hero-badge-text">VectorForge · Clearance Sale · Final Two HS1 Builds</span></div>
+        <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="hero-badge-text">VectorForge · Clearance Sale · Two HS1 Builds</span></div>
         <h1 id="hero-title">Sales</h1>
-        <p id="hero-description">Two final HyperStrike HS1 controllers—one Wattson and one Wraith—at CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.</p>
+        <p id="hero-description">Two HyperStrike HS1 controllers—one Wattson and one Wraith—at CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.</p>
       </div>
       <a class="hero-mark" href="./discord.html" aria-label="Visit the VectorForge Discord page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -521,7 +521,7 @@ function renderSales(){
     return `<article class="clearance-card${selected?" selected":""}${sold?" sold":""}" aria-label="${v.shell} clearance configuration">
       <div class="clearance-art ${v.theme}">
         <img src="${v.image}" alt="${v.imageAlt}" loading="eager" decoding="async">
-        <span class="clearance-photo-badge">Final ${v.id} HS1</span>
+        <span class="clearance-photo-badge"> ${v.id} HS1</span>
       </div>
       <h3>${v.shell}</h3>
       <ul>${specs}</ul>
@@ -531,16 +531,16 @@ function renderSales(){
   }).join("");
   $("#tabs").style.display = "none";
   $("#stage").innerHTML = `<h2>Sales</h2>
-    <p class="sub"><strong>Clearance sale:</strong> the final two HyperStrike HS1 builds—one Wattson and one Wraith. CA$360 each. Select one build to add it to your order summary.</p>
+    <p class="sub"><strong>Clearance sale:</strong> the two HyperStrike HS1 builds—one Wattson and one Wraith. CA$360 each. Select one build to add it to your order summary.</p>
     <div class="clearance-grid">${cards}</div>
     <p class="note">Shipping is billed separately after the build is finished. Confirm the listed configuration before ordering.</p>`;
 }
 
 function updateHero(){
   const copy = mode==="sales" ? {
-    badge:"VectorForge · Clearance Sale · Final Two HS1 Builds",
+    badge:"VectorForge · Clearance Sale · Two HS1 Builds",
     title:"Sales",
-    description:"Two final HyperStrike HS1 controllers—one Wattson and one Wraith—at CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.",
+    description:"Two HyperStrike HS1 controllers—one Wattson and one Wraith—at CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.",
     pageTitle:"Sales | VectorForge"
   } : {
     badge:"VectorForge · Custom Controller Builds",
@@ -637,7 +637,7 @@ function renderSummary(){
     const variant = SALE_VARIANTS.find(x=>x.id===saleVariant);
     if(!variant){
       $("#count").textContent = "(Clearance Sale)";
-      $("#list").innerHTML = `<li class="empty">Select one of the two final HyperStrike builds.</li>`;
+      $("#list").innerHTML = `<li class="empty">Select one of the two HyperStrike builds.</li>`;
       renderPromoAdjustedTotal(0,0);
       return {L:[],total:0};
     }
@@ -649,7 +649,7 @@ function renderSummary(){
         return `<li><span>${spec}</span><span>Included</span></li>`;
       })
     ];
-    $("#count").textContent = "(Final HS1 build)";
+    $("#count").textContent = "(HS1 build)";
     $("#list").innerHTML = items.join("");
     renderPromoAdjustedTotal(CLEARANCE_PRICE);
     return {L:[{g:"clearance_sale",o:variant.id,label:`Hyper Strike HS1 — ${variant.shell}`,p:CLEARANCE_PRICE}],total:CLEARANCE_PRICE};
